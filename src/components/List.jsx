@@ -1,7 +1,11 @@
 import React from 'react';
 import Item from './Item';
 
-function List({ items, deleteItem, editItem }) {
+function List({ items, deleteItem, editItem, toggleComplete }) {
+  if (items.length === 0) {
+    return <p className="empty-message">No hay elementos para mostrar</p>;
+  }
+
   return (
     <ul>
       {items.map((item) => (
@@ -10,6 +14,7 @@ function List({ items, deleteItem, editItem }) {
           item={item}
           deleteItem={deleteItem}
           editItem={editItem}
+          toggleComplete={toggleComplete}
         />
       ))}
     </ul>
